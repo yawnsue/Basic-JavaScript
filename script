@@ -1,0 +1,88 @@
+function getCounterValue() {
+  const el = document.getElementById("counter");
+  const n = parseInt(el?.textContent ?? "0", 10);
+  return Number.isFinite(n) ? n : 0;
+}
+
+function setCounterValue(n) {
+  document.getElementById("counter").textContent = String(n);
+}
+
+// 1pt: Simple Functions
+function tickUp() {
+  setCounterValue(getCounterValue() + 1);
+}
+
+function tickDown() {
+  setCounterValue(getCounterValue() - 1);
+}
+
+// 1pt: Simple For Loop 
+function runForLoop() {
+  const counter = getCounterValue();
+  let out = "";
+
+  for (let i = 0; i <= counter; i++) {
+    out += (i === 0 ? "" : " ") + i;
+  }
+
+  document.getElementById("forLoopResult").textContent = out;
+}
+
+// 1pt: Repetition with Condition
+function showOddNumbers() {
+  const counter = getCounterValue();
+  let out = "";
+
+  for (let i = 1; i <= counter; i += 2) {
+    out += (out === "" ? "" : " ") + i;
+  }
+
+  document.getElementById("oddNumberResult").textContent = out;
+}
+
+// 1pt: Arrays
+function addMultiplesToArray() {
+  const counter = getCounterValue();
+  const arr = [];
+
+  // reverses the order multiples of 5 up to counter
+  for (let i = counter; i >= 5; i--) {
+    if (i % 5 === 0) arr.push(i);
+  }
+  console.log(arr);
+}
+
+// 2pts: Objects and Form Fields
+function printCarObject() {
+  const cType = document.getElementById("carType").value;
+  const cMPG = document.getElementById("carMPG").value;
+  const cColor = document.getElementById("carColor").value;
+
+  const car = { cType: cType, cMPG: cMPG, cColor: cColor };
+  console.log(car);
+}
+
+// 2pts: Objects and Form Fields pt. 2
+function loadCar(n) {
+  let car;
+
+  if (n === 1) car = carObject1;
+  else if (n === 2) car = carObject2;
+  else if (n === 3) car = carObject3;
+  else return;
+
+  document.getElementById("carType").value = car.cType;
+  document.getElementById("carMPG").value = car.cMPG;
+  document.getElementById("carColor").value = car.cColor;
+}
+
+// 2pt: Changing Styles
+function changeColor(n) {
+  const p = document.getElementById("styleParagraph");
+  if (!p) return;
+
+  if (n === 1) p.style.color = "red";
+  else if (n === 2) p.style.color = "green";
+  else if (n === 3) p.style.color = "blue";
+}
